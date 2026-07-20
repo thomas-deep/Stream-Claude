@@ -57,7 +57,7 @@ async function shutdown(): Promise<void> {
   await hookServer.stop();
 }
 
-process.on("SIGTERM", () => { shutdown(); });
-process.on("SIGINT", () => { shutdown(); });
+process.on("SIGTERM", () => { shutdown().finally(() => process.exit(0)); });
+process.on("SIGINT", () => { shutdown().finally(() => process.exit(0)); });
 
 streamDeck.connect();
