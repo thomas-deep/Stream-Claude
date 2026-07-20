@@ -7,7 +7,7 @@
       "Icon": "imgs/slot",
       "Tooltip": "Shows one Claude Code session. Press to select it and focus VS Code.",
       "Controllers": ["Keypad"],
-      "States": [{ "Image": "imgs/slot", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+      "States": [{ "Image": "imgs/slot", "ShowTitle": true, "TitleAlignment": "top", "TitleColor": "#FFFFFF" }]
     },
     {
       "UUID": "ai.deepmentation.streamclaude.status",

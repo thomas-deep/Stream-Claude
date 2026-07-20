@@ -103,12 +103,12 @@ describe("HookServer", () => {
     expect(manager.allSessions()[0].pendingPermission).toBeNull();
   });
 
-  it("defaults to port 9210 when no port is given", async () => {
+  it("defaults to port 9210 when no port is given", () => {
+    // Assert the wiring without binding: the real plugin may already be
+    // running on 9210 while the suite runs, which would make a bind flaky.
     const m2 = new SessionManager();
     const s2 = new HookServer(m2);
-    await s2.start();
-    expect(s2.listeningPort).toBe(9210);
-    await s2.stop();
+    expect((s2 as unknown as { port: number }).port).toBe(9210);
     m2.stop();
   });
 });

@@ -1,7 +1,7 @@
 import streamDeck, { action, type KeyDownEvent, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import { ManagedAction, getBinder } from "./base";
 import { focusVSCode } from "../platform/macos";
-import { PULSE_SCALES, slotImage, stateColor } from "../renderer";
+import { PULSE_SCALES, slotImage } from "../renderer";
 import { projectName } from "../util/project-name";
 import { State } from "../types";
 import type { SessionState } from "../types";
@@ -11,18 +11,36 @@ const PULSE_INTERVAL_MS = 200;
 /** Ticks per 1-second countdown refresh (1000 / PULSE_INTERVAL_MS). */
 const COUNTDOWN_EVERY = 5;
 
+/** Max characters per title line before we force a break. */
+const LINE_MAX = 9;
+
+/**
+ * Force line breaks into long names: the Stream Deck never wraps titles,
+ * it only shrinks the font. Prefer breaking after -, _, . or space;
+ * fall back to a hard break. At most two lines; overflow gets an ellipsis.
+ */
+export function wrapName(name: string, max = LINE_MAX): string {
+  if (name.length <= max) return name;
+  let breakAt = -1;
+  for (let i = 1; i <= max && i < name.length; i++) {
+    if ("-_. ".includes(name[i - 1])) breakAt = i;
+  }
+  if (breakAt === -1) breakAt = max;
+  let rest = name.slice(breakAt);
+  if (rest.length > max) rest = `${rest.slice(0, max - 1)}…`;
+  return `${name.slice(0, breakAt)}\n${rest}`;
+}
+
 function slotTitle(session: SessionState, now: number): string {
-  const name = projectName(session.cwd);
+  const name = wrapName(projectName(session.cwd));
   switch (session.state) {
     case State.PROCESSING:
       return session.currentTool ? `${name}\n${session.currentTool}` : name;
     case State.AWAITING_PERMISSION: {
       const deadline = session.pendingPermission?.deadline;
       const secs = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : 0;
-      return `${session.pendingPermission?.toolName ?? "?"}?\n${secs}s\n${name}`;
+      return `${session.pendingPermission?.toolName ?? "?"}? ${secs}s\n${name}`;
     }
-    case State.AWAITING_ELICITATION:
-      return `?\n${name}`;
     default:
       return name;
   }
@@ -77,12 +95,12 @@ export class SessionSlot extends ManagedAction {
       const session = assignments.find((a) => a.context === act.id)?.session ?? null;
       if (!session) {
         act.setTitle("");
-        act.setImage(slotImage({ color: stateColor(null), selected: false }));
+        act.setImage(slotImage({ state: null, selected: false }));
         continue;
       }
       act.setTitle(slotTitle(session, now));
       act.setImage(slotImage({
-        color: stateColor(session.state),
+        state: session.state,
         selected: session.id === selectedId,
         pulseScale: session.state === State.PROCESSING ? pulse : 1,
       }));

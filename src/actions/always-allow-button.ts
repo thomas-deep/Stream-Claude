@@ -3,9 +3,7 @@ import { ManagedAction } from "./base";
 import { COLORS, actionIcon } from "../renderer";
 import { projectName } from "../util/project-name";
 
-const DOUBLE_CHECK =
-  `<path d="M28 76 l16 16 l32 -32" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>` +
-  `<path d="M66 76 l16 16 l32 -32" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+const DOUBLE_CHECK = `<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>`;
 
 @action({ UUID: "ai.deepmentation.streamclaude.always-allow" })
 export class AlwaysAllowButton extends ManagedAction {

@@ -23,7 +23,7 @@ export class ModeButton extends ManagedAction {
       : "—";
     for (const act of this.actions) {
       act.setTitle(title);
-      act.setImage(actionIcon(COLORS.empty, ""));
+      act.setImage(actionIcon(COLORS.inactive, ""));
     }
   }
 }

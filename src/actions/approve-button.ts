@@ -3,7 +3,7 @@ import { ManagedAction } from "./base";
 import { COLORS, actionIcon } from "../renderer";
 import { projectName } from "../util/project-name";
 
-const CHECK = `<path d="M40 76 l20 20 l44 -44" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+const CHECK = `<path d="M4 12l6 6L20 6"/>`;
 
 @action({ UUID: "ai.deepmentation.streamclaude.approve" })
 export class ApproveButton extends ManagedAction {

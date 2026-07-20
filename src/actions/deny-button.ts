@@ -3,8 +3,7 @@ import { ManagedAction } from "./base";
 import { COLORS, actionIcon } from "../renderer";
 import { projectName } from "../util/project-name";
 
-const CROSS =
-  `<path d="M48 48 l48 48 M96 48 l-48 48" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+const CROSS = `<path d="M18 6 6 18M6 6l12 12"/>`;
 
 @action({ UUID: "ai.deepmentation.streamclaude.deny" })
 export class DenyButton extends ManagedAction {

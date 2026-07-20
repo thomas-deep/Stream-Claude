@@ -15,7 +15,7 @@ export class StopButton extends ManagedAction {
     const active = session && session.state !== State.DISCONNECTED && session.state !== State.IDLE;
     const icon = actionIcon(
       active ? COLORS.danger : COLORS.inactive,
-      `<rect x="44" y="44" width="56" height="56" rx="8" fill="white"/>`,
+      `<rect x="6" y="6" width="12" height="12" rx="2"/>`,
     );
     for (const act of this.actions) {
       act.setTitle("Stop");

@@ -10,7 +10,7 @@ export class StatusButton extends ManagedAction {
     if (!session) {
       for (const act of this.actions) {
         act.setTitle("—");
-        act.setImage(actionIcon(COLORS.empty, ""));
+        act.setImage(actionIcon(COLORS.inactive, ""));
       }
       return;
     }
@@ -37,10 +37,14 @@ export class StatusButton extends ManagedAction {
       lines.push("", `${session.activeWork} agent${session.activeWork > 1 ? "s" : ""}`);
     }
 
-    const color = session.state === State.IDLE && session.lastError ? COLORS.danger : COLORS.empty;
+    const isError = session.state === State.IDLE && !!session.lastError;
+    const color = isError ? COLORS.danger : COLORS.inactive;
+    const glyph = isError
+      ? `<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>`
+      : "";
     for (const act of this.actions) {
       act.setTitle(lines.join("\n"));
-      act.setImage(actionIcon(color, ""));
+      act.setImage(actionIcon(color, glyph));
     }
   }
 }
