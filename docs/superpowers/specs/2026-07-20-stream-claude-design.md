@@ -32,7 +32,7 @@ Abgeleitet von zwei MIT-lizenzierten Projekten:
 
 Beide werden in `NOTICE` und im README genannt.
 
-## 2. Tastenbelegung (Stream Deck MK.2, 3×5)
+## 2. Empfohlene Tastenbelegung (Stream Deck MK.2, 3×5)
 
 ```
 Reihe 1:  [S1] [S2] [S3] [S4] [S5]                        ← Plugin
@@ -46,7 +46,7 @@ Das Plugin stellt sieben Action-Typen bereit: `SessionSlot`, `Status`, `Mode`,
 Vier Tasten sind **native Stream-Deck-Actions** und benötigen keinen Code:
 
 - `[<] [>]` — Seiten-/Profilnavigation der Stream-Deck-Software.
-- `[Fenster <] [Fenster >]` — Hotkey-Makros, die `cmd+^` bzw. `cmd+shift+^`
+- `[Fenster <] [Fenster >]` — Hotkey-Makros, die z.B `cmd+^` bzw. `cmd+shift+^`
   senden (macOS-Systemkurzbefehl „Fenster der App wechseln"). Sie wirken auf die
   Vordergrund-App; deshalb holt der Slot-Klick VS Code zuvor nach vorn.
 
@@ -78,8 +78,7 @@ automatisch abgelehnt wird.
 
 ### Port
 
-Standard **9210**, überschreibbar per `STREAMCLAUDE_PORT`. Bewusst abweichend von
-agentsds 9200, damit beide zum Vergleich parallel laufen können.
+Standard **9210**, überschreibbar per `STREAMCLAUDE_PORT`.
 
 ## 4. Darstellung der Slots
 
