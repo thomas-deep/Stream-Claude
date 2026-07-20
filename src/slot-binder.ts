@@ -15,6 +15,8 @@ export class SlotBinder {
   private readonly slots = new Map<string, number>();
   /** sessionId → context */
   private readonly bound = new Map<string, string>();
+  /** Sessions currently displayed, refreshed by recompute(). */
+  private displayed: SessionState[] = [];
 
   constructor(private readonly manager: SessionManager) {
     manager.on("sessionUpdated", () => this.recompute());
@@ -34,10 +36,10 @@ export class SlotBinder {
   private recompute(): void {
     const sessions = this.manager.allSessions();
 
-    const displayed = [...sessions]
+    this.displayed = [...sessions]
       .sort((a, b) => b.lastActivity - a.lastActivity || a.createdAt - b.createdAt)
       .slice(0, this.slots.size);
-    const displayedIds = new Set(displayed.map((s) => s.id));
+    const displayedIds = new Set(this.displayed.map((s) => s.id));
 
     // Drop bindings for sessions no longer displayed (ended, pruned, evicted).
     for (const [sid, ctx] of this.bound) {
@@ -50,7 +52,7 @@ export class SlotBinder {
       .filter(([ctx]) => !used.has(ctx))
       .sort((a, b) => a[1] - b[1])
       .map(([ctx]) => ctx);
-    const newcomers = displayed
+    const newcomers = this.displayed
       .filter((s) => !this.bound.has(s.id))
       .sort((a, b) => a.createdAt - b.createdAt);
     for (const s of newcomers) {
@@ -64,13 +66,8 @@ export class SlotBinder {
   assignments(): Array<{ context: string; session: SessionState | null }> {
     this.recompute();
 
-    const sessions = this.manager.allSessions();
-    const displayed = [...sessions]
-      .sort((a, b) => b.lastActivity - a.lastActivity || a.createdAt - b.createdAt)
-      .slice(0, this.slots.size);
-
     const byContext = new Map<string, SessionState>();
-    for (const s of displayed) {
+    for (const s of this.displayed) {
       const ctx = this.bound.get(s.id);
       if (ctx) byContext.set(ctx, s);
     }
