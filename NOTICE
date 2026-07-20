@@ -1,0 +1,12 @@
+Stream-Claude
+Copyright (c) 2026 thomas-deep
+
+This project incorporates code and concepts from:
+
+agentsd — https://github.com/paultyng/agentsd
+Copyright (c) Paul Tyng, MIT License
+(state machine, session manager, hook server, hook install scripts, tests)
+
+claude-deck — https://github.com/etechlead/claude-deck
+Copyright (c) etechlead, MIT License
+(slot pool concept, pulse animation concept)

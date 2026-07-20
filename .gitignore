@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+.superpowers/
+de.deepmentation.streamclaude.sdPlugin/bin/
+de.deepmentation.streamclaude.sdPlugin/logs/
