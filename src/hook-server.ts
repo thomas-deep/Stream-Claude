@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { Socket } from "node:net";
 import streamDeck from "@elgato/streamdeck";
+import { DEFAULT_PORT } from "./config";
 import type { SessionManager } from "./session-manager";
 import type { HookEventName, HookPayload } from "./types";
 
@@ -33,7 +34,7 @@ export class HookServer {
 
   constructor(
     private readonly sessionManager: SessionManager,
-    private readonly port: number = 9200,
+    private readonly port: number = DEFAULT_PORT,
     options: HookServerOptions = {},
   ) {
     this.debugEnabled = options.debugEnabled ?? process.env.STREAMCLAUDE_DEBUG === "1";

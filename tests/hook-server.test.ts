@@ -51,12 +51,18 @@ describe("HookServer", () => {
   });
 
   it("rejects oversized bodies with 413", async () => {
-    const res = await fetch(`${base}/hooks/SessionStart`, {
-      method: "POST",
-      body: JSON.stringify({ session_id: "a", pad: "x".repeat(1_100_000) }),
-    }).catch(() => null);
-    // Server destroys the socket on overflow; fetch may reject or see 413.
-    if (res) expect(res.status).toBe(413);
+    let status: number | "rejected";
+    try {
+      const res = await fetch(`${base}/hooks/SessionStart`, {
+        method: "POST",
+        body: JSON.stringify({ session_id: "a", pad: "x".repeat(1_100_000) }),
+      });
+      status = res.status;
+    } catch {
+      status = "rejected";
+    }
+    // Server either responds 413 or destroys the socket mid-body; both prove the cap.
+    expect([413, "rejected"]).toContain(status);
   });
 
   it("serves the debug snapshot when enabled", async () => {
@@ -95,5 +101,14 @@ describe("HookServer", () => {
     expect(body.hookSpecificOutput.decision.behavior).toBe("deny");
     expect(body.hookSpecificOutput.decision.message).toBe("Timed out");
     expect(manager.allSessions()[0].pendingPermission).toBeNull();
+  });
+
+  it("defaults to port 9210 when no port is given", async () => {
+    const m2 = new SessionManager();
+    const s2 = new HookServer(m2);
+    await s2.start();
+    expect(s2.listeningPort).toBe(9210);
+    await s2.stop();
+    m2.stop();
   });
 });

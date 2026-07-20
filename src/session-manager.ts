@@ -157,7 +157,15 @@ export class SessionManager extends EventEmitter {
     // Left AWAITING_PERMISSION via a non-resolution path (e.g. approved in
     // the terminal): clean up the stale pending permission.
     if (prevState === State.AWAITING_PERMISSION && session.state !== State.AWAITING_PERMISSION && session.pendingPermission) {
-      this.clearPendingPermission(session);
+      // SessionEnd has its own clearPendingPermission call in the switch statement;
+      // only apply event-aware messages to Stop/StopFailure/PermissionRequest re-entry.
+      if (event !== "SessionEnd") {
+        const denyMessage =
+          event === "StopFailure" ? "Agent stopped due to error"
+          : event === "Stop" ? "Turn ended before the permission was answered"
+          : "Superseded outside the plugin";
+        this.clearPendingPermission(session, denyMessage);
+      }
     }
 
     switch (event) {

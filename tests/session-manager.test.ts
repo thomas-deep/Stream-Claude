@@ -223,6 +223,14 @@ describe("SessionManager", () => {
       expect(m.allSessions()[0].state).toBe(State.IDLE);
       expect(m.allSessions()[0].pendingPermission).toBeNull();
     });
+
+    it("StopFailure denies the held permission with a crash-specific message", () => {
+      const p = withPending();
+      m.handleEvent("StopFailure", { session_id: "a", error: "crashed" });
+      const body = lastBody(p.res) as { hookSpecificOutput: { decision: { behavior: string; message: string } } };
+      expect(body.hookSpecificOutput.decision.behavior).toBe("deny");
+      expect(body.hookSpecificOutput.decision.message).toBe("Agent stopped due to error");
+    });
   });
 
   describe("retention", () => {
