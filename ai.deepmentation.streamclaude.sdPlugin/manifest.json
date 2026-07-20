@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Actions": [
     {
-      "UUID": "de.deepmentation.streamclaude.slot",
+      "UUID": "ai.deepmentation.streamclaude.slot",
       "Name": "Session Slot",
       "Icon": "imgs/slot",
       "Tooltip": "Shows one Claude Code session. Press to select it and focus VS Code.",
@@ -10,7 +10,7 @@
       "States": [{ "Image": "imgs/slot", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.status",
+      "UUID": "ai.deepmentation.streamclaude.status",
       "Name": "Status",
       "Icon": "imgs/status",
       "Tooltip": "State, tool and agent count of the selected session.",
@@ -18,7 +18,7 @@
       "States": [{ "Image": "imgs/status", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.mode",
+      "UUID": "ai.deepmentation.streamclaude.mode",
       "Name": "Mode",
       "Icon": "imgs/mode",
       "Tooltip": "Permission mode and model of the selected session.",
@@ -26,7 +26,7 @@
       "States": [{ "Image": "imgs/mode", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.stop",
+      "UUID": "ai.deepmentation.streamclaude.stop",
       "Name": "Stop",
       "Icon": "imgs/stop",
       "Tooltip": "Send interrupt (SIGINT) to the selected session.",
@@ -34,7 +34,7 @@
       "States": [{ "Image": "imgs/stop", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.approve",
+      "UUID": "ai.deepmentation.streamclaude.approve",
       "Name": "Approve",
       "Icon": "imgs/approve",
       "Tooltip": "Approve the selected session's pending permission.",
@@ -42,7 +42,7 @@
       "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.always-allow",
+      "UUID": "ai.deepmentation.streamclaude.always-allow",
       "Name": "Always Allow",
       "Icon": "imgs/approve",
       "Tooltip": "Approve and allow this tool for the rest of the session.",
@@ -50,7 +50,7 @@
       "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.deny",
+      "UUID": "ai.deepmentation.streamclaude.deny",
       "Name": "Deny",
       "Icon": "imgs/deny",
       "Tooltip": "Deny the selected session's pending permission.",
@@ -67,7 +67,7 @@
   "Name": "Stream-Claude",
   "Nodejs": { "Version": "20", "Debug": "enabled" },
   "OS": [{ "Platform": "mac", "MinimumVersion": "13" }],
-  "UUID": "de.deepmentation.streamclaude",
+  "UUID": "ai.deepmentation.streamclaude",
   "Version": "0.1.0.0",
   "SDKVersion": 2,
   "Software": { "MinimumVersion": "6.6" }

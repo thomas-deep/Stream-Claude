@@ -9,7 +9,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "declaration": false,
-    "outDir": "de.deepmentation.streamclaude.sdPlugin/bin",
+    "outDir": "ai.deepmentation.streamclaude.sdPlugin/bin",
     "rootDir": "src",
     "types": ["node"]
   },

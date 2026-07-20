@@ -3,7 +3,7 @@ import { ManagedAction } from "./base";
 import { State } from "../types";
 import { COLORS, actionIcon } from "../renderer";
 
-@action({ UUID: "de.deepmentation.streamclaude.status" })
+@action({ UUID: "ai.deepmentation.streamclaude.status" })
 export class StatusButton extends ManagedAction {
   protected render(): void {
     const session = this.manager?.selectedSession;

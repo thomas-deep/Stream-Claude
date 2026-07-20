@@ -14,7 +14,7 @@ function shortModel(model: string | null): string {
   return model.replace(/^claude-/, "").split("-").slice(0, 2).join("-");
 }
 
-@action({ UUID: "de.deepmentation.streamclaude.mode" })
+@action({ UUID: "ai.deepmentation.streamclaude.mode" })
 export class ModeButton extends ManagedAction {
   protected render(): void {
     const session = this.manager?.selectedSession;

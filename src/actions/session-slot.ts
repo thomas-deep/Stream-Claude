@@ -28,7 +28,7 @@ function slotTitle(session: SessionState, now: number): string {
   }
 }
 
-@action({ UUID: "de.deepmentation.streamclaude.slot" })
+@action({ UUID: "ai.deepmentation.streamclaude.slot" })
 export class SessionSlot extends ManagedAction {
   private frame = 0;
   private ticker: ReturnType<typeof setInterval> | null = null;

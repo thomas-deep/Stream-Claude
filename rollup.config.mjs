@@ -5,7 +5,7 @@ import path from "node:path";
 import url from "node:url";
 
 const isWatching = !!process.env.ROLLUP_WATCH;
-const sdPlugin = "de.deepmentation.streamclaude.sdPlugin";
+const sdPlugin = "ai.deepmentation.streamclaude.sdPlugin";
 
 /** @type {import('rollup').RollupOptions} */
 const config = {

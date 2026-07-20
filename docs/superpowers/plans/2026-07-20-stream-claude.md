@@ -15,7 +15,7 @@
 - Working directory for all tasks: `/Users/thomas/Programmierung/Stream-Claude` (existing git repo, branch `main`).
 - Port source for verbatim copies: `/Users/thomas/Programmierung/agentsd` (read-only — never modify agentsd).
 - Code, comments, README, commit messages: **English**. Conventional-commit style (`feat:`, `test:`, `docs:`, `build:`).
-- Plugin UUID `de.deepmentation.streamclaude`; plugin directory `de.deepmentation.streamclaude.sdPlugin`.
+- Plugin UUID `ai.deepmentation.streamclaude`; plugin directory `ai.deepmentation.streamclaude.sdPlugin`.
 - Default port **9210**; env overrides `STREAMCLAUDE_PORT`, `STREAMCLAUDE_SESSION_TTL_MIN` (default 60), `STREAMCLAUDE_DEBUG`.
 - Permission hold-open timeout: **120_000 ms**; timeout sends an explicit deny.
 - Pulse animation only for `PROCESSING`; every other state static. Tick 200 ms (5 fps).
@@ -29,7 +29,7 @@
 ```
 Stream-Claude/
 ├── package.json, tsconfig.json, vitest.config.ts, rollup.config.mjs
-├── de.deepmentation.streamclaude.sdPlugin/
+├── ai.deepmentation.streamclaude.sdPlugin/
 │   ├── manifest.json
 │   └── imgs/{plugin,slot,status,mode,stop,approve,deny}.svg
 ├── scripts/hooks.mjs
@@ -81,8 +81,8 @@ Stream-Claude/
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",
-    "link": "streamdeck link de.deepmentation.streamclaude.sdPlugin",
-    "unlink": "streamdeck unlink de.deepmentation.streamclaude",
+    "link": "streamdeck link ai.deepmentation.streamclaude.sdPlugin",
+    "unlink": "streamdeck unlink ai.deepmentation.streamclaude",
     "hooks:install": "node -e \"import('./scripts/hooks.mjs').then(m => m.install())\"",
     "hooks:uninstall": "node -e \"import('./scripts/hooks.mjs').then(m => m.uninstall())\"",
     "test": "vitest run",
@@ -117,7 +117,7 @@ mkdir -p tests src/util src/actions src/platform
 cp /Users/thomas/Programmierung/agentsd/tests/setup.ts tests/
 ```
 
-Then edit `tsconfig.json`: change `"outDir"` to `"de.deepmentation.streamclaude.sdPlugin/bin"`.
+Then edit `tsconfig.json`: change `"outDir"` to `"ai.deepmentation.streamclaude.sdPlugin/bin"`.
 Edit `vitest.config.ts`: in `coverage.exclude`, replace `"src/util/applescript.ts"` with `"src/platform/**"` and add `"src/renderer.ts"` (spec: renderer and platform are not unit-tested).
 
 - [ ] **Step 3: Install dependencies**
@@ -1560,7 +1560,7 @@ function slotTitle(session: SessionState, now: number): string {
   }
 }
 
-@action({ UUID: "de.deepmentation.streamclaude.slot" })
+@action({ UUID: "ai.deepmentation.streamclaude.slot" })
 export class SessionSlot extends ManagedAction {
   private frame = 0;
   private ticker: ReturnType<typeof setInterval> | null = null;
@@ -1631,7 +1631,7 @@ import { ManagedAction } from "./base";
 import { State } from "../types";
 import { COLORS, actionIcon } from "../renderer";
 
-@action({ UUID: "de.deepmentation.streamclaude.status" })
+@action({ UUID: "ai.deepmentation.streamclaude.status" })
 export class StatusButton extends ManagedAction {
   protected render(): void {
     const session = this.manager?.selectedSession;
@@ -1693,7 +1693,7 @@ function shortModel(model: string | null): string {
   return model.replace(/^claude-/, "").split("-").slice(0, 2).join("-");
 }
 
-@action({ UUID: "de.deepmentation.streamclaude.mode" })
+@action({ UUID: "ai.deepmentation.streamclaude.mode" })
 export class ModeButton extends ManagedAction {
   protected render(): void {
     const session = this.manager?.selectedSession;
@@ -1716,7 +1716,7 @@ import { ManagedAction } from "./base";
 import { State } from "../types";
 import { COLORS, actionIcon } from "../renderer";
 
-@action({ UUID: "de.deepmentation.streamclaude.stop" })
+@action({ UUID: "ai.deepmentation.streamclaude.stop" })
 export class StopButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const sent = this.manager?.interruptSelectedSession() ?? false;
@@ -1749,7 +1749,7 @@ import { projectName } from "../util/project-name";
 
 const CHECK = `<path d="M40 76 l20 20 l44 -44" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>`;
 
-@action({ UUID: "de.deepmentation.streamclaude.approve" })
+@action({ UUID: "ai.deepmentation.streamclaude.approve" })
 export class ApproveButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const session = this.manager?.selectedSession;
@@ -1778,7 +1778,7 @@ const DOUBLE_CHECK =
   `<path d="M28 76 l16 16 l32 -32" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>` +
   `<path d="M66 76 l16 16 l32 -32" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>`;
 
-@action({ UUID: "de.deepmentation.streamclaude.always-allow" })
+@action({ UUID: "ai.deepmentation.streamclaude.always-allow" })
 export class AlwaysAllowButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const session = this.manager?.selectedSession;
@@ -1806,7 +1806,7 @@ import { projectName } from "../util/project-name";
 const CROSS =
   `<path d="M48 48 l48 48 M96 48 l-48 48" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>`;
 
-@action({ UUID: "de.deepmentation.streamclaude.deny" })
+@action({ UUID: "ai.deepmentation.streamclaude.deny" })
 export class DenyButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const session = this.manager?.selectedSession;
@@ -1905,27 +1905,27 @@ git commit -m "feat: slot, status, mode, stop and permission actions with plugin
 ### Task 9: Build system (rollup, manifest, icons)
 
 **Files:**
-- Create: `rollup.config.mjs`, `de.deepmentation.streamclaude.sdPlugin/manifest.json`, `de.deepmentation.streamclaude.sdPlugin/imgs/*.svg`
+- Create: `rollup.config.mjs`, `ai.deepmentation.streamclaude.sdPlugin/manifest.json`, `ai.deepmentation.streamclaude.sdPlugin/imgs/*.svg`
 
 **Interfaces:**
 - Consumes: `src/plugin.ts` (Task 8).
-- Produces: `npm run build` → `de.deepmentation.streamclaude.sdPlugin/bin/plugin.js`.
+- Produces: `npm run build` → `ai.deepmentation.streamclaude.sdPlugin/bin/plugin.js`.
 
 - [ ] **Step 1: Copy and adapt rollup config**
 
 ```bash
 cp /Users/thomas/Programmierung/agentsd/rollup.config.mjs .
 ```
-Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sdPlugin = "de.deepmentation.streamclaude.sdPlugin";`
+Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sdPlugin = "ai.deepmentation.streamclaude.sdPlugin";`
 
-- [ ] **Step 2: Write `de.deepmentation.streamclaude.sdPlugin/manifest.json`**
+- [ ] **Step 2: Write `ai.deepmentation.streamclaude.sdPlugin/manifest.json`**
 
 ```json
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Actions": [
     {
-      "UUID": "de.deepmentation.streamclaude.slot",
+      "UUID": "ai.deepmentation.streamclaude.slot",
       "Name": "Session Slot",
       "Icon": "imgs/slot",
       "Tooltip": "Shows one Claude Code session. Press to select it and focus VS Code.",
@@ -1933,7 +1933,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/slot", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.status",
+      "UUID": "ai.deepmentation.streamclaude.status",
       "Name": "Status",
       "Icon": "imgs/status",
       "Tooltip": "State, tool and agent count of the selected session.",
@@ -1941,7 +1941,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/status", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.mode",
+      "UUID": "ai.deepmentation.streamclaude.mode",
       "Name": "Mode",
       "Icon": "imgs/mode",
       "Tooltip": "Permission mode and model of the selected session.",
@@ -1949,7 +1949,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/mode", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.stop",
+      "UUID": "ai.deepmentation.streamclaude.stop",
       "Name": "Stop",
       "Icon": "imgs/stop",
       "Tooltip": "Send interrupt (SIGINT) to the selected session.",
@@ -1957,7 +1957,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/stop", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.approve",
+      "UUID": "ai.deepmentation.streamclaude.approve",
       "Name": "Approve",
       "Icon": "imgs/approve",
       "Tooltip": "Approve the selected session's pending permission.",
@@ -1965,7 +1965,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.always-allow",
+      "UUID": "ai.deepmentation.streamclaude.always-allow",
       "Name": "Always Allow",
       "Icon": "imgs/approve",
       "Tooltip": "Approve and allow this tool for the rest of the session.",
@@ -1973,7 +1973,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
       "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
     },
     {
-      "UUID": "de.deepmentation.streamclaude.deny",
+      "UUID": "ai.deepmentation.streamclaude.deny",
       "Name": "Deny",
       "Icon": "imgs/deny",
       "Tooltip": "Deny the selected session's pending permission.",
@@ -1990,7 +1990,7 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
   "Name": "Stream-Claude",
   "Nodejs": { "Version": "20", "Debug": "enabled" },
   "OS": [{ "Platform": "mac", "MinimumVersion": "13" }],
-  "UUID": "de.deepmentation.streamclaude",
+  "UUID": "ai.deepmentation.streamclaude",
   "Version": "0.1.0.0",
   "SDKVersion": 2,
   "Software": { "MinimumVersion": "6.6" }
@@ -2000,8 +2000,8 @@ Edit one line: `const sdPlugin = "com.paultyng.agentsd.sdPlugin";` → `const sd
 - [ ] **Step 3: Generate the seven static icons**
 
 ```bash
-mkdir -p de.deepmentation.streamclaude.sdPlugin/imgs
-cd de.deepmentation.streamclaude.sdPlugin/imgs
+mkdir -p ai.deepmentation.streamclaude.sdPlugin/imgs
+cd ai.deepmentation.streamclaude.sdPlugin/imgs
 for name in plugin slot status mode stop approve deny; do
   case $name in
     plugin|slot) fill="#1f6feb";;
@@ -2022,12 +2022,12 @@ cd ../..
 - [ ] **Step 4: Build and verify**
 
 Run: `npm run build`
-Expected: `created de.deepmentation.streamclaude.sdPlugin/bin/plugin.js` without errors.
+Expected: `created ai.deepmentation.streamclaude.sdPlugin/bin/plugin.js` without errors.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add rollup.config.mjs de.deepmentation.streamclaude.sdPlugin
+git add rollup.config.mjs ai.deepmentation.streamclaude.sdPlugin
 git commit -m "build: rollup bundle, Stream Deck manifest and icons"
 ```
 

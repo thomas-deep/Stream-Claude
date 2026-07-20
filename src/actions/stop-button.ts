@@ -3,7 +3,7 @@ import { ManagedAction } from "./base";
 import { State } from "../types";
 import { COLORS, actionIcon } from "../renderer";
 
-@action({ UUID: "de.deepmentation.streamclaude.stop" })
+@action({ UUID: "ai.deepmentation.streamclaude.stop" })
 export class StopButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const sent = this.manager?.interruptSelectedSession() ?? false;

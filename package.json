@@ -6,8 +6,8 @@
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",
-    "link": "streamdeck link de.deepmentation.streamclaude.sdPlugin",
-    "unlink": "streamdeck unlink de.deepmentation.streamclaude",
+    "link": "streamdeck link ai.deepmentation.streamclaude.sdPlugin",
+    "unlink": "streamdeck unlink ai.deepmentation.streamclaude",
     "hooks:install": "node -e \"import('./scripts/hooks.mjs').then(m => m.install())\"",
     "hooks:uninstall": "node -e \"import('./scripts/hooks.mjs').then(m => m.uninstall())\"",
     "test": "vitest run",

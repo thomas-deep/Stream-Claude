@@ -6,7 +6,7 @@ import { projectName } from "../util/project-name";
 const CROSS =
   `<path d="M48 48 l48 48 M96 48 l-48 48" stroke="white" stroke-width="14" fill="none" stroke-linecap="round"/>`;
 
-@action({ UUID: "de.deepmentation.streamclaude.deny" })
+@action({ UUID: "ai.deepmentation.streamclaude.deny" })
 export class DenyButton extends ManagedAction {
   override onKeyDown(_ev: KeyDownEvent): void {
     const session = this.manager?.selectedSession;
