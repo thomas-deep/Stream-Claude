@@ -139,6 +139,7 @@ export class SessionManager extends EventEmitter {
       nextState !== State.AWAITING_PERMISSION &&
       event !== "PermissionRequest" &&
       event !== "Stop" &&
+      event !== "StopFailure" &&
       event !== "SessionEnd"
     ) {
       nextState = null;
@@ -218,7 +219,7 @@ export class SessionManager extends EventEmitter {
   setPendingPermission(sessionId: string, pending: PendingPermission): void {
     const session = this.sessions.get(sessionId);
     if (!session) return;
-    this.clearPendingPermission(session);
+    this.clearPendingPermission(session, "Superseded by a newer permission request");
     session.pendingPermission = pending;
     this.emit("sessionUpdated", session, "PermissionRequest");
   }
@@ -286,12 +287,12 @@ export class SessionManager extends EventEmitter {
     return true;
   }
 
-  private clearPendingPermission(session: SessionState): void {
+  private clearPendingPermission(session: SessionState, message = "Session ended"): void {
     if (!session.pendingPermission) return;
     clearTimeout(session.pendingPermission.timer);
     try {
       if (!session.pendingPermission.res.writableEnded) {
-        const body = { hookSpecificOutput: { hookEventName: "PermissionRequest", decision: { behavior: "deny", message: "Session ended" } } };
+        const body = { hookSpecificOutput: { hookEventName: "PermissionRequest", decision: { behavior: "deny", message } } };
         session.pendingPermission.res.writeHead(200, { "Content-Type": "application/json" });
         session.pendingPermission.res.end(JSON.stringify(body));
       }

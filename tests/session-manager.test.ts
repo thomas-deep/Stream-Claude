@@ -206,6 +206,23 @@ describe("SessionManager", () => {
       expect(m.allSessions()[0].pendingPermission).toBeNull();
       expect(m.allSessions()[0].state).toBe(State.PROCESSING);
     });
+
+    it("denies a superseded permission with a supersede message", () => {
+      const first = withPending();
+      const second = pending("Edit");
+      m.setPendingPermission("a", second);
+      const body = lastBody(first.res) as { hookSpecificOutput: { decision: { behavior: string; message: string } } };
+      expect(body.hookSpecificOutput.decision.behavior).toBe("deny");
+      expect(body.hookSpecificOutput.decision.message).toBe("Superseded by a newer permission request");
+      expect(m.allSessions()[0].pendingPermission?.toolName).toBe("Edit");
+    });
+
+    it("StopFailure escapes AWAITING_PERMISSION and clears the pending permission", () => {
+      withPending();
+      m.handleEvent("StopFailure", { session_id: "a", error: "crashed" });
+      expect(m.allSessions()[0].state).toBe(State.IDLE);
+      expect(m.allSessions()[0].pendingPermission).toBeNull();
+    });
   });
 
   describe("retention", () => {
