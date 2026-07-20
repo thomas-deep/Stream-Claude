@@ -25,8 +25,10 @@ export function transition(current: State, event: HookEventName): State | null {
       // Stay in PROCESSING — another tool may follow. Stop event moves to IDLE.
       // Also transition from AWAITING_PERMISSION → PROCESSING: this means the
       // permission was approved outside the plugin (e.g. in the terminal).
+      // AWAITING_ELICITATION → PROCESSING covers an answered question
+      // (AskUserQuestion completes with a PostToolUse).
       // NOTE: session-manager guards this transition when a plugin-held permission is pending.
-      return current === State.PROCESSING || current === State.AWAITING_PERMISSION
+      return current === State.PROCESSING || current === State.AWAITING_PERMISSION || current === State.AWAITING_ELICITATION
         ? State.PROCESSING
         : null;
 

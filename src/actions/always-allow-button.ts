@@ -1,6 +1,6 @@
 import { action, type KeyDownEvent } from "@elgato/streamdeck";
 import { ManagedAction } from "./base";
-import { COLORS, actionIcon } from "../renderer";
+import { COLORS, actionIcon, actionIconFilled } from "../renderer";
 import { projectName } from "../util/project-name";
 
 const DOUBLE_CHECK = `<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>`;
@@ -17,7 +17,7 @@ export class AlwaysAllowButton extends ManagedAction {
     const active = !!session?.pendingPermission;
     for (const act of this.actions) {
       act.setTitle(active ? `Always\n${projectName(session!.cwd)}` : "Always");
-      act.setImage(actionIcon(active ? COLORS.permission : COLORS.inactive, DOUBLE_CHECK));
+      act.setImage(active ? actionIconFilled(COLORS.permission, DOUBLE_CHECK) : actionIcon(COLORS.inactive, DOUBLE_CHECK));
     }
   }
 }

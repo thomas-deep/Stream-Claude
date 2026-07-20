@@ -129,6 +129,19 @@ export class HookServer {
 
     streamDeck.logger.debug(`Hook request: ${validEvent} session=${payload.session_id ?? "unknown"}`);
 
+    // AskUserQuestion is a question for the human, not a permission decision:
+    // holding it would block the in-editor question UI (and the deck's
+    // Approve/Deny could never answer it). Pass through immediately and
+    // surface it as the question state instead.
+    if (validEvent === "PermissionRequest" && payload.tool_name === "AskUserQuestion") {
+      streamDeck.logger.info(`PermissionRequest: passthrough for AskUserQuestion session=${payload.session_id}`);
+      this.sessionManager.handleEvent("Elicitation", payload);
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end("{}");
+      this.resolveCallerPid(req, payload.session_id);
+      return;
+    }
+
     // PermissionRequest: hold the response open
     if (validEvent === "PermissionRequest") {
       streamDeck.logger.info(`PermissionRequest: holding response for session=${payload.session_id} tool=${payload.tool_name ?? "unknown"}`);

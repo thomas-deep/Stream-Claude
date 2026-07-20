@@ -86,7 +86,7 @@ function questionOverlay(color: string, cx: number, cy: number, size: number, sc
  */
 export function slotImage(opts: { state: State | null; selected: boolean; pulseScale?: number }): string {
   const frame = opts.selected
-    ? `<rect x="5" y="5" width="134" height="134" rx="14" fill="none" stroke="${COLORS.frame}" stroke-width="6"/>`
+    ? `<rect x="5" y="5" width="134" height="134" rx="14" fill="none" stroke="${COLORS.frame}" stroke-width="3"/>`
     : "";
 
   let content: string;
@@ -113,13 +113,27 @@ export function slotImage(opts: { state: State | null; selected: boolean; pulseS
 /**
  * 144×144 action key image: dark tile plus a 24×24 Lucide-style glyph
  * fragment rendered in `color`, centered in the upper half (titles on
- * action keys are bottom-aligned).
+ * action keys are bottom-aligned). `cy` shifts the glyph vertically.
  */
-export function actionIcon(color: string, glyph: string): string {
+export function actionIcon(color: string, glyph: string, cy = 58): string {
   return svgDataUri(
     `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144">` +
     `<rect width="144" height="144" rx="16" fill="${COLORS.tile}"/>` +
-    glyphGroup(glyph, color, 72, 58, 58) +
+    glyphGroup(glyph, color, 72, cy, 58) +
+    `</svg>`,
+  );
+}
+
+/**
+ * 144×144 action key image, filled variant: rounded box in `color` with a
+ * white glyph — used by the active Approve/Always/Deny keys, where a solid
+ * color block reads faster than a colored glyph on dark.
+ */
+export function actionIconFilled(color: string, glyph: string, cy = 58): string {
+  return svgDataUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144">` +
+    `<rect width="144" height="144" rx="16" fill="${escapeXml(color)}"/>` +
+    glyphGroup(glyph, "#FFFFFF", 72, cy, 58) +
     `</svg>`,
   );
 }

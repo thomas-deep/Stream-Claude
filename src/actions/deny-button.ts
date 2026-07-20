@@ -1,6 +1,6 @@
 import { action, type KeyDownEvent } from "@elgato/streamdeck";
 import { ManagedAction } from "./base";
-import { COLORS, actionIcon } from "../renderer";
+import { COLORS, actionIcon, actionIconFilled } from "../renderer";
 import { projectName } from "../util/project-name";
 
 const CROSS = `<path d="M18 6 6 18M6 6l12 12"/>`;
@@ -17,7 +17,7 @@ export class DenyButton extends ManagedAction {
     const active = !!session?.pendingPermission;
     for (const act of this.actions) {
       act.setTitle(active ? `Deny\n${projectName(session!.cwd)}` : "Deny");
-      act.setImage(actionIcon(active ? COLORS.danger : COLORS.inactive, CROSS));
+      act.setImage(active ? actionIconFilled(COLORS.danger, CROSS) : actionIcon(COLORS.inactive, CROSS));
     }
   }
 }

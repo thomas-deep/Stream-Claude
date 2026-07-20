@@ -16,6 +16,7 @@ export class StopButton extends ManagedAction {
     const icon = actionIcon(
       active ? COLORS.danger : COLORS.inactive,
       `<rect x="6" y="6" width="12" height="12" rx="2"/>`,
+      68,
     );
     for (const act of this.actions) {
       act.setTitle("Stop");

@@ -30,3 +30,10 @@ describe("state-machine.transition", () => {
     expect(transition(State.DISCONNECTED, "Stop")).toBeNull();
   });
 });
+
+describe("state-machine.transition — answered questions", () => {
+  it("moves to PROCESSING from AWAITING_ELICITATION on PostToolUse (question answered)", () => {
+    expect(transition(State.AWAITING_ELICITATION, "PostToolUse")).toBe(State.PROCESSING);
+    expect(transition(State.AWAITING_ELICITATION, "PostToolUseFailure")).toBe(State.PROCESSING);
+  });
+});

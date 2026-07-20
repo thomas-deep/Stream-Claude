@@ -73,6 +73,16 @@ describe("HookServer", () => {
     expect(snap[0].id).toBe("a");
   });
 
+  it("passes AskUserQuestion through immediately as a question state", async () => {
+    await post("SessionStart", { session_id: "a", cwd: "/p" });
+    const res = await post("PermissionRequest", { session_id: "a", tool_name: "AskUserQuestion" });
+    // Responds instantly with {} — never held, never a decision.
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({});
+    expect(manager.allSessions()[0].state).toBe(State.AWAITING_ELICITATION);
+    expect(manager.allSessions()[0].pendingPermission).toBeNull();
+  });
+
   it("holds PermissionRequest open and resolves on approve", async () => {
     await post("SessionStart", { session_id: "a", cwd: "/p" });
     const held = post("PermissionRequest", { session_id: "a", tool_name: "Bash" });

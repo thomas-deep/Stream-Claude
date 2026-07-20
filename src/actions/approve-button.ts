@@ -1,6 +1,6 @@
 import { action, type KeyDownEvent } from "@elgato/streamdeck";
 import { ManagedAction } from "./base";
-import { COLORS, actionIcon } from "../renderer";
+import { COLORS, actionIcon, actionIconFilled } from "../renderer";
 import { projectName } from "../util/project-name";
 
 const CHECK = `<path d="M4 12l6 6L20 6"/>`;
@@ -17,7 +17,7 @@ export class ApproveButton extends ManagedAction {
     const active = !!session?.pendingPermission;
     for (const act of this.actions) {
       act.setTitle(active ? `Approve\n${projectName(session!.cwd)}` : "Approve");
-      act.setImage(actionIcon(active ? COLORS.idle : COLORS.inactive, CHECK));
+      act.setImage(active ? actionIconFilled(COLORS.idle, CHECK) : actionIcon(COLORS.inactive, CHECK));
     }
   }
 }
