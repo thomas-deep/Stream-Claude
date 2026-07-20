@@ -26,7 +26,6 @@ press answers the prompt. On timeout an explicit deny is sent.
 ```sh
 git clone <repository-url> && cd Stream-Claude
 npm install
-npm install -g @elgato/cli   # provides the `streamdeck` CLI
 npm run build
 npm run link                 # register plugin with Stream Deck
 npm run hooks:install        # add HTTP hooks to ~/.claude/settings.json
