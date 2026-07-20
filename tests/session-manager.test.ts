@@ -233,6 +233,29 @@ describe("SessionManager", () => {
     });
   });
 
+  describe("frontend detection", () => {
+    it("detects and caches the frontend once per PID", async () => {
+      let calls = 0;
+      const md = new SessionManager({
+        detectFrontend: async () => { calls++; return { appName: "Claude", processName: "Claude" }; },
+      });
+      md.handleEvent("SessionStart", { session_id: "a", cwd: "/p" });
+      md.setSessionPid("a", 4711);
+      md.setSessionPid("a", 4711); // same PID again → no re-detection
+      await new Promise((r) => setTimeout(r, 0));
+      expect(md.allSessions()[0].frontend?.appName).toBe("Claude");
+      expect(calls).toBe(1);
+      expect(md.getSnapshot()[0].frontendApp).toBe("Claude");
+      md.stop();
+    });
+
+    it("leaves frontend null without a detector", () => {
+      m.handleEvent("SessionStart", { session_id: "a" });
+      m.setSessionPid("a", 4711);
+      expect(m.allSessions()[0].frontend).toBeNull();
+    });
+  });
+
   describe("retention", () => {
     beforeEach(() => { vi.useFakeTimers(); });
     afterEach(() => { vi.useRealTimers(); });

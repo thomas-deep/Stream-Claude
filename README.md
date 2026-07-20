@@ -47,8 +47,10 @@ windows after a slot press brings VS Code to the front.
 
 ## Behavior
 
-- **Slot press** selects the session and focuses VS Code (only if it is
-  already running — never launches it).
+- **Slot press** selects the session and brings its own frontend to the
+  front — detected per session from the process tree (VS Code, the Claude
+  desktop app, Ghostty, iTerm, Terminal). Falls back to VS Code; only ever
+  activates an app that is already running, never launches one.
 - **Selection**: with exactly one session it is always auto-selected. With
   two or more, selection changes only by pressing a slot — an incoming
   permission request never steals it.

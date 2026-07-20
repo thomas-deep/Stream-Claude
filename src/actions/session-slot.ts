@@ -1,6 +1,6 @@
 import streamDeck, { action, type KeyDownEvent, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import { ManagedAction, getBinder } from "./base";
-import { focusVSCode } from "../platform/macos";
+import { DEFAULT_FRONTEND, focusApp } from "../platform/macos";
 import { PULSE_SCALES, slotImage } from "../renderer";
 import { projectName } from "../util/project-name";
 import { State } from "../types";
@@ -69,9 +69,9 @@ export class SessionSlot extends ManagedAction {
     if (!hit?.session) return;
     this.manager.selectSession(hit.session.id);
     try {
-      await focusVSCode();
+      await focusApp(hit.session.frontend ?? DEFAULT_FRONTEND);
     } catch (err) {
-      streamDeck.logger.debug(`focusVSCode failed: ${err}`);
+      streamDeck.logger.debug(`focusApp failed: ${err}`);
     }
   }
 

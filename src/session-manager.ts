@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import streamDeck from "@elgato/streamdeck";
 import { transition } from "./state-machine";
-import type { HookEventName, HookPayload, PendingPermission, SessionSnapshot, SessionState } from "./types";
+import type { FrontendApp, HookEventName, HookPayload, PendingPermission, SessionSnapshot, SessionState } from "./types";
 import { State } from "./types";
 import { extractModel } from "./util/transcript";
 
@@ -11,6 +11,11 @@ const DEFAULT_SESSION_TTL_MS = 60 * 60 * 1000;
 export interface SessionManagerOptions {
   /** Idle retention before a session is dropped. Defaults to 60 minutes. */
   sessionTtlMs?: number;
+  /**
+   * Resolves the frontend app hosting a PID (platform-specific, injected so
+   * this module stays platform-free). Ran once per session PID.
+   */
+  detectFrontend?: (pid: number) => Promise<FrontendApp | null>;
 }
 
 /**
@@ -23,10 +28,14 @@ export class SessionManager extends EventEmitter {
   private pruneTimer: ReturnType<typeof setInterval> | null = null;
   private selectedId: string | null = null;
   private readonly sessionTtlMs: number;
+  private readonly detectFrontend?: (pid: number) => Promise<FrontendApp | null>;
+  /** PID a frontend detection was last started for, per session (dedup). */
+  private readonly frontendDetectPid = new Map<string, number>();
 
   constructor(options: SessionManagerOptions = {}) {
     super();
     this.sessionTtlMs = options.sessionTtlMs ?? DEFAULT_SESSION_TTL_MS;
+    this.detectFrontend = options.detectFrontend;
     // 7 action types × 2 events + slot binder + headroom
     this.setMaxListeners(30);
   }
@@ -44,6 +53,7 @@ export class SessionManager extends EventEmitter {
       this.clearPendingPermission(session);
     }
     this.sessions.clear();
+    this.frontendDetectPid.clear();
     this.selectedId = null;
   }
 
@@ -83,6 +93,7 @@ export class SessionManager extends EventEmitter {
       pendingPermissionToolName: s.pendingPermission?.toolName ?? null,
       permissionDeadline: s.pendingPermission?.deadline ?? null,
       selected: s.id === this.selectedId,
+      frontendApp: s.frontend?.appName ?? null,
     }));
   }
 
@@ -106,6 +117,7 @@ export class SessionManager extends EventEmitter {
         model: payload.model ?? null,
         pendingPermission: null,
         pid: null,
+        frontend: null,
         lastActivity: Date.now(),
         createdAt: Date.now(),
       };
@@ -198,6 +210,7 @@ export class SessionManager extends EventEmitter {
         this.clearPendingPermission(session);
         this.emit("sessionUpdated", session, event);
         this.sessions.delete(id);
+        this.frontendDetectPid.delete(id);
         this.syncSelection();
         return session;
     }
@@ -208,7 +221,17 @@ export class SessionManager extends EventEmitter {
 
   setSessionPid(sessionId: string, pid: number): void {
     const session = this.sessions.get(sessionId);
-    if (session) session.pid = pid;
+    if (!session) return;
+    session.pid = pid;
+    // Detect the hosting frontend once per PID; cached on the session.
+    // The map guards against re-running while a detection is in flight.
+    if (this.detectFrontend && this.frontendDetectPid.get(sessionId) !== pid) {
+      this.frontendDetectPid.set(sessionId, pid);
+      this.detectFrontend(pid).then((frontend) => {
+        const s = this.sessions.get(sessionId);
+        if (frontend && s) s.frontend = frontend;
+      }).catch(() => {});
+    }
   }
 
   /** SIGINT the selected session's Claude Code process. */
@@ -342,6 +365,7 @@ export class SessionManager extends EventEmitter {
       this.clearPendingPermission(session);
       this.emit("sessionUpdated", { ...session, state: State.DISCONNECTED }, "SessionEnd");
       this.sessions.delete(id);
+      this.frontendDetectPid.delete(id);
     }
     if (staleIds.length > 0) this.syncSelection();
   }

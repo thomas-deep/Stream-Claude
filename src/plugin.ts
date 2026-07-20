@@ -5,6 +5,7 @@ import { SessionManager } from "./session-manager";
 import { SlotBinder } from "./slot-binder";
 import { PERMISSION_TIMEOUT_MS, debugFromEnv, portFromEnv, sessionTtlMsFromEnv } from "./config";
 import { setBinder, setManager } from "./actions/base";
+import { detectFrontend } from "./platform/macos";
 
 import { AlwaysAllowButton } from "./actions/always-allow-button";
 import { ApproveButton } from "./actions/approve-button";
@@ -22,7 +23,7 @@ process.on("unhandledRejection", (err) => {
   streamDeck.logger.error(`Unhandled rejection: ${err}`);
 });
 
-const sessionManager = new SessionManager({ sessionTtlMs: sessionTtlMsFromEnv() });
+const sessionManager = new SessionManager({ sessionTtlMs: sessionTtlMsFromEnv(), detectFrontend });
 const slotBinder = new SlotBinder(sessionManager);
 const hookServer = new HookServer(sessionManager, portFromEnv(), {
   debugEnabled: debugFromEnv(),

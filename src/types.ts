@@ -55,6 +55,14 @@ export interface PendingPermission {
   deadline: number;
 }
 
+/** A detected frontend application hosting a Claude Code session. */
+export interface FrontendApp {
+  /** Name for AppleScript `tell application` (e.g. "Visual Studio Code"). */
+  appName: string;
+  /** Name System Events reports (e.g. "Code"). */
+  processName: string;
+}
+
 export interface SessionState {
   id: string;
   state: State;
@@ -67,6 +75,8 @@ export interface SessionState {
   pendingPermission: PendingPermission | null;
   /** PID of the Claude Code process, resolved from hook connection. */
   pid: number | null;
+  /** Frontend app hosting this session, detected from the PID's ancestors. */
+  frontend: FrontendApp | null;
   /** Epoch ms of last hook event, used for stale-session pruning. */
   lastActivity: number;
   /** Epoch ms of session creation, used as stable arrival-order tiebreak. */
@@ -92,4 +102,5 @@ export interface SessionSnapshot {
   pendingPermissionToolName: string | null;
   permissionDeadline: number | null;
   selected: boolean;
+  frontendApp: string | null;
 }
