@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Actions": [
+    {
+      "UUID": "de.deepmentation.streamclaude.slot",
+      "Name": "Session Slot",
+      "Icon": "imgs/slot",
+      "Tooltip": "Shows one Claude Code session. Press to select it and focus VS Code.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/slot", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.status",
+      "Name": "Status",
+      "Icon": "imgs/status",
+      "Tooltip": "State, tool and agent count of the selected session.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/status", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.mode",
+      "Name": "Mode",
+      "Icon": "imgs/mode",
+      "Tooltip": "Permission mode and model of the selected session.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/mode", "ShowTitle": true, "TitleAlignment": "middle", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.stop",
+      "Name": "Stop",
+      "Icon": "imgs/stop",
+      "Tooltip": "Send interrupt (SIGINT) to the selected session.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/stop", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.approve",
+      "Name": "Approve",
+      "Icon": "imgs/approve",
+      "Tooltip": "Approve the selected session's pending permission.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.always-allow",
+      "Name": "Always Allow",
+      "Icon": "imgs/approve",
+      "Tooltip": "Approve and allow this tool for the rest of the session.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/approve", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+    },
+    {
+      "UUID": "de.deepmentation.streamclaude.deny",
+      "Name": "Deny",
+      "Icon": "imgs/deny",
+      "Tooltip": "Deny the selected session's pending permission.",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/deny", "ShowTitle": true, "TitleAlignment": "bottom", "TitleColor": "#FFFFFF" }]
+    }
+  ],
+  "Author": "thomas-deep",
+  "Category": "Stream-Claude",
+  "CategoryIcon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "Description": "Up to five parallel Claude Code sessions on your Stream Deck: live state, permission approval, and stop control from hardware keys. Inspired by agentsd and claude-deck.",
+  "Icon": "imgs/plugin",
+  "Name": "Stream-Claude",
+  "Nodejs": { "Version": "20", "Debug": "enabled" },
+  "OS": [{ "Platform": "mac", "MinimumVersion": "13" }],
+  "UUID": "de.deepmentation.streamclaude",
+  "Version": "0.1.0.0",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.6" }
+}
