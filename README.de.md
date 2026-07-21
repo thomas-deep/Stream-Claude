@@ -7,6 +7,17 @@ Stream Deck: Live-Status pro Taste, Permission-Freigabe und Stop-Steuerung
 direkt über die Hardware. Vollständig lokal — das Plugin bindet ausschließlich
 an `127.0.0.1` und baut keine ausgehenden Netzwerkverbindungen auf.
 
+![Fünf parallele Sessions: Permission-Prompt mit Countdown (gold), arbeitend (Pulse), Frage (lila), Idle (grün)](docs/2_Stream-Claude_multi-session.png)
+
+*Fünf parallele Sessions — Gold: Permission-Prompt mit Countdown, oranger
+Pulse: arbeitet, Lila: Frage, Grün: Idle. Untere Reihe: Deny / Always /
+Approve für die ausgewählte Session.*
+
+![Einzelne Session wartet auf Bash-Freigabe mit 110-s-Countdown](docs/1_Stream-Claude_single-session.png)
+
+*Eine einzelne Session wartet auf eine `Bash`-Freigabe — der Slot zeigt Tool
+und Rest-Countdown; die Aktionstasten tragen den Projektnamen.*
+
 ## Voraussetzungen
 
 - macOS 13+

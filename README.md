@@ -7,6 +7,17 @@ Stream Deck: live state per key, permission approval, and stop control from
 hardware. Fully local — the plugin binds to `127.0.0.1` and makes no outbound
 network connections.
 
+![Five parallel sessions: permission prompt with countdown (gold), working (pulse), question (purple), idle (green)](docs/2_Stream-Claude_multi-session.png)
+
+*Five parallel sessions — gold: permission prompt with countdown, orange pulse:
+working, purple: question, green: idle. Bottom row: Deny / Always / Approve for
+the selected session.*
+
+![Single session awaiting Bash permission with 110 s countdown](docs/1_Stream-Claude_single-session.png)
+
+*A single session awaiting a `Bash` permission — the slot shows the tool and
+the remaining countdown; the action keys carry the project name.*
+
 ## Requirements
 
 - macOS 13+
