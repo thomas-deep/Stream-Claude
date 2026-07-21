@@ -1,5 +1,7 @@
 # Stream-Claude
 
+*English version — [Deutsche Version](README.de.md)*
+
 Up to five parallel [Claude Code](https://claude.ai/code) sessions on your
 Stream Deck: live state per key, permission approval, and stop control from
 hardware. Fully local — the plugin binds to `127.0.0.1` and makes no outbound

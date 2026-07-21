@@ -2,5 +2,6 @@ node_modules/
 *.log
 .DS_Store
 .superpowers/
+docs/superpowers/
 ai.deepmentation.streamclaude.sdPlugin/bin/
 ai.deepmentation.streamclaude.sdPlugin/logs/
