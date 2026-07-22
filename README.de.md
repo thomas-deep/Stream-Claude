@@ -38,7 +38,7 @@ gesendet.
 ## Installation
 
 ```sh
-git clone <repository-url> && cd Stream-Claude
+git clone https://github.com/thomas-deep/Stream-Claude.git && cd Stream-Claude
 npm install
 npm run build
 npm run link                 # Plugin bei Stream Deck registrieren

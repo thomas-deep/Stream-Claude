@@ -16,6 +16,10 @@
   },
   "author": "thomas-deep",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thomas-deep/Stream-Claude.git"
+  },
   "dependencies": {
     "@elgato/streamdeck": "^2.0.4"
   },

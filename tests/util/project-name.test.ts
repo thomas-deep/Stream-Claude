@@ -3,7 +3,7 @@ import { projectName } from "../../src/util/project-name";
 
 describe("projectName", () => {
   it("returns the basename of a path", () => {
-    expect(projectName("/Users/thomas/Programmierung/Stream-Claude")).toBe("Stream-Claude");
+    expect(projectName("/Users/dev/Projects/Stream-Claude")).toBe("Stream-Claude");
   });
   it("tolerates trailing slashes", () => {
     expect(projectName("/tmp/foo/")).toBe("foo");
